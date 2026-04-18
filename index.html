@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vênus Global Gastronomy | Sabores do Mundo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-creme: #FCF9F2; 
+            --dark-red: #4A0E0E;   /* Tom Vinho Premium */
+            --gold: #C5A059;       
+            --text-dark: #1A1A1A;
+            --white: #FFFFFF;
+            --glass: rgba(252, 249, 242, 0.85);
+            --shadow: 0 10px 40px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-creme); color: var(--text-dark); line-height: 1.6; overflow-x: hidden; }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed; top: 0; width: 100%; height: 80px;
+            background: var(--glass); backdrop-filter: blur(15px);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 5%; z-index: 1000; box-shadow: var(--shadow);
+        }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--dark-red); text-transform: uppercase; letter-spacing: 2px; }
+        
+        nav { display: flex; gap: 30px; position: absolute; left: 50%; transform: translateX(-50%); }
+        nav a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.85rem; transition: var(--transition); text-transform: uppercase; }
+        nav a:hover { color: var(--gold); }
+
+        .btn-order {
+            background: var(--dark-red); color: var(--white); padding: 12px 20px;
+            border-radius: 50px; border: none; cursor: pointer;
+            display: flex; align-items: center; gap: 10px; font-weight: 600;
+            transition: var(--transition); position: relative;
+        }
+        .btn-order:hover { background: var(--gold); transform: translateY(-2px); }
+        .cart-badge {
+            position: absolute; top: -5px; right: -5px; background: var(--gold);
+            color: white; font-size: 0.7rem; width: 18px; height: 18px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh; min-height: 750px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; color: var(--white); padding: 0 20px;
+        }
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 700; margin-bottom: 20px; max-width: 900px; line-height: 1.1; }
+        .hero p { font-size: 1.2rem; margin-bottom: 40px; opacity: 0.9; font-weight: 300; }
+        
+        .hero-btns { display: flex; gap: 20px; }
+        .btn-primary { background: var(--gold); color: white; padding: 18px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: var(--transition); }
+        .btn-outline { border: 2px solid var(--white); color: white; padding: 18px 40px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: var(--transition); }
+        .btn-primary:hover { background: var(--white); color: var(--dark-red); }
+
+        .hero-card {
+            margin-top: 60px; background: var(--glass); backdrop-filter: blur(10px);
+            padding: 25px 50px; border-radius: 20px; display: flex; gap: 40px; color: var(--text-dark);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .hero-card-item { text-align: center; }
+        .hero-card-item i { color: var(--dark-red); font-size: 1.5rem; margin-bottom: 8px; }
+        .hero-card-item span { display: block; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+
+        /* --- MENU --- */
+        .menu-section { padding: 100px 5%; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--dark-red); }
+        .section-header p { color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+
+        .menu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+        .menu-card {
+            background: var(--white); border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow); transition: var(--transition);
+            display: flex; flex-direction: column; position: relative;
+        }
+        .menu-card:hover { transform: translateY(-10px); }
+        .menu-img-wrapper { width: 100%; height: 230px; overflow: hidden; position: relative; }
+        .menu-card img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s ease; }
+        .menu-card:hover img { transform: scale(1.1); }
+        
+        .badge {
+            position: absolute; top: 15px; left: 15px; background: var(--dark-red);
+            color: white; padding: 5px 12px; border-radius: 50px; font-size: 0.7rem;
+            font-weight: 700; z-index: 2; text-transform: uppercase;
+        }
+
+        .menu-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; text-align: center; }
+        .menu-info h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--dark-red); }
+        .menu-info p { font-size: 0.85rem; color: #666; margin-bottom: 15px; flex-grow: 1; }
+        .menu-price { font-size: 1.4rem; font-weight: 700; color: var(--gold); margin-bottom: 15px; }
+        .btn-add-food {
+            width: 100%; background: var(--text-dark); color: white; border: none;
+            padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: var(--transition);
+        }
+        .btn-add-food:hover { background: var(--dark-red); }
+
+        /* --- PROMO --- */
+        .promo-banner {
+            margin: 0 5% 100px; background: linear-gradient(135deg, #4A0E0E 0%, #1A1A1A 100%);
+            border-radius: 30px; padding: 80px 40px; color: white; text-align: center; position: relative; overflow: hidden;
+        }
+        .promo-banner h2 { font-size: 3rem; margin-bottom: 20px; }
+        .btn-promo {
+            background: var(--gold); color: white; padding: 20px 50px;
+            border-radius: 50px; text-decoration: none; font-weight: 700;
+            display: inline-block; transition: var(--transition);
+        }
+        .promo-icon { position: absolute; right: -50px; bottom: -50px; font-size: 20rem; opacity: 0.05; transform: rotate(-15deg); }
+
+        /* --- SOBRE & RESERVA --- */
+        .about-reserve { padding: 100px 5%; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-content h2 { font-size: 2.5rem; color: var(--dark-red); margin-bottom: 20px; }
+        .reserve-card { background: var(--white); padding: 40px; border-radius: 20px; box-shadow: var(--shadow); border: 1px solid #f0ede6; }
+        .reserve-card h3 { margin-bottom: 20px; text-align: center; color: var(--dark-red); }
+        .reserve-item { display: flex; gap: 15px; margin-bottom: 20px; }
+        .reserve-item i { color: var(--gold); font-size: 1.2rem; }
+
+        /* --- FOOTER --- */
+        footer { background: #1A1212; color: white; padding: 80px 5% 40px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 50px; }
+        .footer-col h4 { margin-bottom: 25px; color: var(--gold); text-transform: uppercase; font-size: 0.9rem; }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 12px; color: #888; font-size: 0.9rem; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { color: var(--gold); font-size: 1.3rem; }
+        .copy { text-align: center; border-top: 1px solid #2a2222; padding-top: 30px; color: #555; font-size: 0.8rem; }
+
+        /* --- SIDEBAR CARRINHO --- */
+        .sidebar-cart {
+            position: fixed; right: -100%; top: 0; width: 400px; height: 100%;
+            background: var(--white); z-index: 2000; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: 0.5s ease; display: flex; flex-direction: column; padding: 30px;
+        }
+        .sidebar-cart.active { right: 0; }
+        .cart-item { display: flex; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 10px; }
+        .cart-qty { display: flex; align-items: center; gap: 10px; background: #f5f5f5; padding: 5px 12px; border-radius: 8px; }
+
+        .checkout-form { margin-top: 20px; }
+        .checkout-form input, .checkout-form select { width: 100%; padding: 12px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; }
+        .btn-finish { width: 100%; background: var(--dark-red); color: white; border: none; padding: 18px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+
+        /* --- WHATSAPP --- */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366;
+            color: white; width: 60px; height: 60px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1); z-index: 999;
+        }
+
+        /* --- MOBILE --- */
+        @media (max-width: 1024px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .hero-card { display: none; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .about-reserve { grid-template-columns: 1fr; }
+            .sidebar-cart { width: 100%; }
+            .btn-order span { display: none; }
+            .hero { min-height: 100svh; padding-top: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Vênus <span>Bistrô</span></div>
+        <nav>
+            <a href="#home">Início</a>
+            <a href="#menu">Menu</a>
+            <a href="#bebidas">Bebidas</a>
+            <a href="#sobre">Nossa História</a>
+            <a href="#reserva">Reserva</a>
+        </nav>
+        <button class="btn-order" onclick="toggleCart()">
+            <i class="fas fa-utensils"></i>
+            <span>Pedido</span>
+            <div class="cart-badge" id="cart-count">0</div>
+        </button>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Uma Viagem Gastronômica Sem Fronteiras</h1>
+        <p>A união perfeita entre a tradição italiana, o frescor japonês e a alma brasileira em um só lugar.</p>
+        <div class="hero-btns">
+            <a href="#menu" class="btn-primary">Ver Cardápio</a>
+            <a href="#reserva" class="btn-outline">Reservar Mesa</a>
+        </div>
+        
+        <div class="hero-card">
+            <div class="hero-card-item">
+                <i class="fas fa-wine-glass"></i>
+                <span>Carta de Vinhos</span>
+            </div>
+            <div class="hero-card-item">
+                <i class="fas fa-leaf"></i>
+                <span>Orgânicos</span>
+            </div>
+            <div class="hero-card-item">
+                <i class="fas fa-fire-burner"></i>
+                <span>Cozinha Show</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <p>Seleção do Chef</p>
+            <h2>Exploração Global</h2>
+        </div>
+        <div class="menu-grid" id="menu-container"></div>
+    </section>
+
+    <section class="menu-section" id="bebidas" style="background: #fdfdfd;">
+        <div class="section-header">
+            <p>Mixologia & Adega</p>
+            <h2>Bebidas & Drinks</h2>
+        </div>
+        <div class="menu-grid" id="bebidas-container"></div>
+    </section>
+
+    <div class="promo-banner">
+        <i class="fas fa-utensils promo-icon"></i>
+        <h2>Jantar Executivo Vênus</h2>
+        <p>Entrada + Prato Principal + Sobremesa por um valor exclusivo.</p>
+        <div style="font-size: 2.5rem; font-weight: 800; margin-bottom: 25px; color: var(--gold);">R$ 89,90</div>
+        <a href="#" class="btn-promo" id="wa-promo" target="_blank">Quero Aproveitar</a>
+    </div>
+
+    <section class="about-reserve" id="sobre">
+        <div class="about-content">
+            <h2>Nossa Alma</h2>
+            <p id="about-text"></p>
+            <p>Selecionamos ingredientes frescos de produtores locais para garantir que cada prato conte uma história diferente.</p>
+            <br>
+            <div class="reserve-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <strong>Localização</strong>
+                    <p id="conf-addr"></p>
+                </div>
+            </div>
+        </div>
+        <div class="reserve-card" id="reserva">
+            <h3>Solicitar Reserva</h3>
+            <div class="reserve-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <strong>Funcionamento</strong>
+                    <p id="conf-hours"></p>
+                </div>
+            </div>
+            <div class="checkout-form">
+                <input type="text" id="res-name" placeholder="Seu Nome">
+                <input type="date" id="res-date">
+                <select id="res-people">
+                    <option>2 Pessoas</option><option>4 Pessoas</option><option>6+ Pessoas</option>
+                </select>
+                <button class="btn-finish" onclick="sendReserve()">Reservar via WhatsApp</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color: white; margin-bottom: 20px;">Vênus <span>Bistrô</span></div>
+                <p>O melhor da gastronomia mundial no coração da cidade.</p>
+                <div class="social-links" id="social-links"></div>
+            </div>
+            <div class="footer-col">
+                <h4>Cardápio</h4>
+                <ul id="footer-menu"></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <p id="conf-phone"></p>
+                <p>contatodeyziarouchedev@gmail.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <input type="email" placeholder="Seu e-mail" style="width: 100%; padding: 12px; border: none; background: #2a2222; color: white;">
+            </div>
+        </div>
+        <div class="copy">&copy; 2026 Vênus Global Gastronomy. Todos os direitos reservados.</div>
+    </footer>
+
+    <a href="#" class="wa-float" id="wa-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="sidebar-cart" id="sidebar-cart">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h3>Meu Pedido</h3>
+            <i class="fas fa-times" style="cursor: pointer; font-size: 1.5rem;" onclick="toggleCart()"></i>
+        </div>
+        <div class="items-list" id="cart-list" style="flex-grow: 1; overflow-y: auto;"></div>
+        <div class="checkout-form">
+            <div style="font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; display: flex; justify-content: space-between;">
+                <span>Total:</span>
+                <span id="total-price">R$ 0,00</span>
+            </div>
+            <input type="text" id="cust-name" placeholder="Nome">
+            <input type="text" id="cust-addr" placeholder="Endereço de Entrega">
+            <select id="pay-method">
+                <option>Cartão na Entrega</option>
+                <option>Pix</option>
+            </select>
+            <button class="btn-finish" onclick="finishOrder()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <script>
+        const CONFIG = {
+            nome: "Vênus Global Gastronomy",
+            whatsapp: "5561995998749",
+            foneExibicao: "(61) 000000000",
+            endereco: "Villa Gourmet, xxxxx - Brasília",
+            horario: "Todos os dias: 12h às 23:30h",
+            sobre: "O Vênus surgiu da vontade de unir fronteiras através do paladar. Nossa cozinha é um laboratório onde receitas clássicas da Europa encontram especiarias exóticas da Ásia e o frescor da América Latina.",
+            social: { instagram: "#", facebook: "#" },
+            menu: [
+                { id: 1, tag: "Itália", nome: "Carbonara Autêntica", desc: "Pancetta artesanal, gemas frescas e Pecorino Romano.", preco: 68.00, img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=500&q=80" },
+                { id: 2, tag: "Japão", nome: "Combo Omakase", desc: "15 peças selecionadas pelo chef com peixes do dia.", preco: 120.00, img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=500&q=80" },
+                { id: 3, tag: "Brasil", nome: "Picanha Premium", desc: "400g de picanha angus com farofa de ovos e arroz biro-biro.", preco: 95.00, img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=500&q=80" },
+                { id: 4, tag: "França", nome: "Filet au Poivre", desc: "Filé mignon com molho de pimentas negras e batatas gratin.", preco: 88.00, img: "https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=500&q=80" },
+                { id: 5, tag: "México", nome: "Tacos de Al Pastor", desc: "Tortilhas de milho, porco marinado e abacaxi grelhado.", preco: 45.00, img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=500&q=80" },
+                { id: 6, tag: "Espanha", nome: "Paella de Frutos do Mar", desc: "Arroz bomba, açafrão, lulas, camarões e mexilhões.", preco: 110.00, img: "https://i.pinimg.com/1200x/7e/c6/a0/7ec6a0d329675b1cf4702e55b2f99054.jpg" },
+                { id: 7, tag: "Vegetariano", nome: "Risoto de Cogumelos", desc: "Mix de cogumelos frescos e azeite de trufas brancas.", preco: 62.00, img: "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=500&q=80" },
+                { id: 8, tag: "Sobremesa", nome: "Petit Gâteau", desc: "Chocolate belga 70% com sorvete artesanal de baunilha.", preco: 32.00, img: "https://images.unsplash.com/photo-1511911063855-2bf39afa5b2e?auto=format&fit=crop&w=500&q=80" }
+            ],
+            bebidas: [
+                { id: 9, tag: "Drink", nome: "Vênus Spritz", desc: "Espumante, Aperol, água gaseificada e rodela de laranja.", preco: 32.00, img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=500&q=80" },
+                { id: 10, tag: "Drink", nome: "Moscow Mule", desc: "Vodka, suco de limão, xarope de açúcar e espuma de gengibre.", preco: 35.00, img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" },
+                { id: 11, tag: "Vinho", nome: "Taça Malbec Reserva", desc: "Vinho tinto encorpado com notas de ameixa e carvalho.", preco: 38.00, img: "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=500&q=80" },
+                { id: 12, tag: "Suco", nome: "Suco de Laranja Natural", desc: "Suco 100% natural, espremido na hora.", preco: 14.00, img: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=500&q=80" }
+            ]
+        };
+
+        let cart = [];
+
+        function init() {
+            const container = document.getElementById('menu-container');
+            const bebidasContainer = document.getElementById('bebidas-container');
+            const footerMenu = document.getElementById('footer-menu');
+
+            // Renderiza Comidas
+            CONFIG.menu.forEach(p => {
+                container.innerHTML += createCard(p);
+                footerMenu.innerHTML += `<li>${p.nome}</li>`;
+            });
+
+            // Renderiza Bebidas
+            CONFIG.bebidas.forEach(p => {
+                bebidasContainer.innerHTML += createCard(p);
+            });
+
+            document.getElementById('conf-addr').innerText = CONFIG.endereco;
+            document.getElementById('conf-hours').innerText = CONFIG.horario;
+            document.getElementById('conf-phone').innerText = CONFIG.foneExibicao;
+            document.getElementById('about-text').innerText = CONFIG.sobre;
+            document.getElementById('wa-float').href = `https://wa.me/${CONFIG.whatsapp}`;
+            document.getElementById('wa-promo').href = `https://wa.me/${CONFIG.whatsapp}?text=Quero+o+Jantar+Executivo`;
+            
+            const soc = document.getElementById('social-links');
+            soc.innerHTML = `<a href="${CONFIG.social.instagram}"><i class="fab fa-instagram"></i></a><a href="${CONFIG.social.facebook}"><i class="fab fa-facebook"></i></a>`;
+        }
+
+        function createCard(p) {
+            return `
+                <div class="menu-card">
+                    <div class="menu-img-wrapper">
+                        <span class="badge">${p.tag}</span>
+                        <img src="${p.img}">
+                    </div>
+                    <div class="menu-info">
+                        <h3>${p.nome}</h3>
+                        <p>${p.desc}</p>
+                        <div class="menu-price">R$ ${p.preco.toFixed(2).replace('.', ',')}</div>
+                        <button class="btn-add-food" onclick="addToCart(${p.id})">Adicionar ao Pedido</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleCart() { document.getElementById('sidebar-cart').classList.toggle('active'); }
+
+        function addToCart(id) {
+            // Procura o item no menu de comidas ou bebidas
+            const item = CONFIG.menu.find(m => m.id === id) || CONFIG.bebidas.find(b => b.id === id);
+            const inCart = cart.find(c => c.id === id);
+            if(inCart) inCart.qty++; else cart.push({...item, qty: 1});
+            updateCart();
+            if(!document.getElementById('sidebar-cart').classList.contains('active')) toggleCart();
+        }
+
+        function updateCart() {
+            const list = document.getElementById('cart-list');
+            const total = document.getElementById('total-price');
+            const badge = document.getElementById('cart-count');
+            list.innerHTML = "";
+            let sum = 0, count = 0;
+            cart.forEach((c, index) => {
+                sum += c.preco * c.qty; count += c.qty;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${c.img}">
+                        <div style="flex-grow:1">
+                            <strong>${c.nome}</strong><br>
+                            <small>R$ ${c.preco.toFixed(2)}</small>
+                        </div>
+                        <div class="cart-qty">
+                            <button onclick="changeQty(${index}, -1)">-</button>
+                            <span>${c.qty}</span>
+                            <button onclick="changeQty(${index}, 1)">+</button>
+                        </div>
+                    </div>
+                `;
+            });
+            badge.innerText = count;
+            total.innerText = `R$ ${sum.toFixed(2).replace('.', ',')}`;
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if(cart[index].qty <= 0) cart.splice(index, 1);
+            updateCart();
+        }
+
+        function finishOrder() {
+            const name = document.getElementById('cust-name').value;
+            const addr = document.getElementById('cust-addr').value;
+            if(!name || !addr || cart.length === 0) { alert("Preencha os dados!"); return; }
+            let texto = `*PEDIDO VÊNUS BISTRÔ*\n\n*Cliente:* ${name}\n*Endereço:* ${addr}\n\n*ITENS:*\n`;
+            cart.forEach(c => { texto += `- ${c.qty}x ${c.nome}\n`; });
+            texto += `\n*TOTAL: ${document.getElementById('total-price').innerText}*`;
+            window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`, 
+            '_blank');
+        }
+
+        function sendReserve() {
+            const name = document.getElementById('res-name').value;
+            const date = document.getElementById('res-date').value;
+            const p = document.getElementById('res-people').value;
+            if(!name || !date) { alert("Preencha os dados da reserva!"); return; }
+            let texto = `*SOLICITAÇÃO DE RESERVA*\n\n*Nome:* ${name}\n*Data:* ${date}\n*Pessoas:* ${p}`;
+            window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
